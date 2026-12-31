@@ -1,334 +1,1141 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Portfolio of Fegor, a Computer Science student and frontend web developer." />
-  <title>Fegor — Frontend Web Developer</title>
-
-  <script src="https://cdn.tailwindcss.com"></script>
-
+  <meta name="theme-color" content="#08090d" />
+  <meta name="description"
+    content="Portfolio of Akwido Oghenefegor Precious — Computer Science student, developer and technology enthusiast." />
+  <title>Fegor — Developer & Digital Creator</title>
   <style>
-    @keyframes fade-up {
-      from {
-        opacity: 0;
-        transform: translateY(24px);
+    :root {
+      --bg: #08090d;
+      --panel: #101219;
+      --panel-2: #151923;
+      --line: rgba(255, 255, 255, .09);
+      --text: #f4f6fb;
+      --muted: #9ba3b4;
+      --blue: #6c8cff;
+      --cyan: #63e6e2;
+      --max: 1160px;
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 92px
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background: radial-gradient(ellipse at 12% 8%, rgba(83, 112, 255, .13), transparent 34%), radial-gradient(ellipse at 88% 38%, rgba(60, 215, 213, .07), transparent 28%)
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    button {
+      font: inherit
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 44px));
+      margin: auto
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(8, 9, 13, .78);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line)
+    }
+
+    nav {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 850;
+      letter-spacing: -.06em
+    }
+
+    .brand span {
+      color: var(--blue)
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      color: #c2c8d4;
+      font-size: .91rem
+    }
+
+    .nav-links a {
+      transition: color .2s
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--cyan)
+    }
+
+    .nav-cta,
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 999px;
+      padding: 12px 19px;
+      font-weight: 700;
+      font-size: .9rem;
+      transition: transform .2s, background .2s, border-color .2s
+    }
+
+    .nav-cta,
+    .button.primary {
+      background: var(--text);
+      color: #090b11
+    }
+
+    .nav-cta:hover,
+    .button:hover {
+      transform: translateY(-3px)
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--line);
+      color: white;
+      border-radius: 12px;
+      padding: 9px 12px
+    }
+
+    .hero {
+      min-height: 690px;
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      align-items: center;
+      gap: 60px;
+      padding-top: 76px;
+      padding-bottom: 90px
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--cyan);
+      font-size: .75rem;
+      text-transform: uppercase;
+      letter-spacing: .19em;
+      font-weight: 800
+    }
+
+    .eyebrow:before {
+      content: "";
+      width: 25px;
+      height: 1px;
+      background: currentColor
+    }
+
+    h1 {
+      font-size: clamp(3.2rem, 7vw, 6.3rem);
+      line-height: .99;
+      letter-spacing: -.075em;
+      margin: 24px 0
+    }
+
+    h1 .gradient {
+      background: linear-gradient(105deg, #fff 10%, #8ea6ff 55%, #63e6e2 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent
+    }
+
+    .hero-copy {
+      max-width: 650px;
+      color: #aeb6c5;
+      font-size: 1.08rem;
+      line-height: 1.85
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin-top: 32px
+    }
+
+    .button.secondary {
+      border: 1px solid rgba(255, 255, 255, .2);
+      color: var(--text);
+      background: rgba(255, 255, 255, .025)
+    }
+
+    .button.secondary:hover {
+      border-color: var(--cyan)
+    }
+
+    .availability {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: #aeb6c5;
+      font-size: .82rem;
+      margin-top: 34px
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #6ee7a8;
+      box-shadow: 0 0 14px #6ee7a8
+    }
+
+    .visual {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 430px
+    }
+
+    .orbit {
+      position: absolute;
+      width: min(390px, 90%);
+      aspect-ratio: 1;
+      border: 1px solid rgba(130, 151, 255, .22);
+      border-radius: 50%;
+      box-shadow: 0 0 80px rgba(90, 116, 255, .1), inset 0 0 60px rgba(90, 116, 255, .06)
+    }
+
+    .orbit:before,
+    .orbit:after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 50%;
+      inset: 26px
+    }
+
+    .orbit:after {
+      inset: 58px;
+      border-color: rgba(99, 230, 226, .12)
+    }
+
+    .profile-frame {
+      position: relative;
+      width: min(300px, 74%);
+      aspect-ratio: 4/5;
+      border-radius: 150px 150px 28px 28px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .17);
+      background: linear-gradient(145deg, #222b43, #10131c);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, .55)
+    }
+
+    .profile-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block
+    }
+
+    .profile-fallback {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: 6rem;
+      font-weight: 900;
+      letter-spacing: -.1em;
+      color: rgba(255, 255, 255, .16)
+    }
+
+    .float-card {
+      position: absolute;
+      z-index: 2;
+      background: rgba(20, 24, 35, .88);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+      padding: 13px 16px;
+      border-radius: 15px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, .25);
+      font-size: .82rem
+    }
+
+    .float-card strong {
+      display: block;
+      color: white;
+      font-size: .95rem
+    }
+
+    .float-card small {
+      color: var(--muted)
+    }
+
+    .float-one {
+      top: 15%;
+      right: 0
+    }
+
+    .float-two {
+      bottom: 13%;
+      left: 0
+    }
+
+    section {
+      padding: 105px 0;
+      border-top: 1px solid var(--line)
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 44px
+    }
+
+    .kicker {
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-size: .72rem;
+      font-weight: 800
+    }
+
+    h2 {
+      font-size: clamp(2.1rem, 4vw, 3.45rem);
+      line-height: 1.08;
+      letter-spacing: -.06em;
+      margin: 10px 0 0
+    }
+
+    .section-intro {
+      max-width: 440px;
+      color: var(--muted);
+      margin: 0
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.4fr .8fr;
+      gap: 25px
+    }
+
+    .glass {
+      background: linear-gradient(145deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .018));
+      border: 1px solid var(--line);
+      border-radius: var(--radius)
+    }
+
+    .about-copy {
+      padding: 34px;
+      color: #b6becc
+    }
+
+    .about-copy p {
+      margin: 0 0 17px
+    }
+
+    .about-copy p:last-child {
+      margin-bottom: 0
+    }
+
+    .focus-card {
+      padding: 30px
+    }
+
+    .focus-card h3 {
+      font-size: 1.05rem;
+      margin: 0 0 20px
+    }
+
+    .focus-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 17px
+    }
+
+    .focus-list li {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      color: #c3cad5;
+      font-size: .93rem
+    }
+
+    .check {
+      color: var(--cyan);
+      font-weight: 900
+    }
+
+    .quick-facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-top: 22px
+    }
+
+    .fact {
+      padding: 20px 22px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px
+    }
+
+    .fact span {
+      display: block;
+      color: var(--muted);
+      font-size: .78rem;
+      margin-bottom: 5px
+    }
+
+    .fact strong {
+      font-size: .96rem
+    }
+
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px
+    }
+
+    .skill {
+      padding: 22px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 17px;
+      transition: .25s
+    }
+
+    .skill:hover {
+      transform: translateY(-5px);
+      border-color: rgba(108, 140, 255, .55);
+      background: #141a28
+    }
+
+    .skill .symbol {
+      font-size: 1.25rem;
+      color: var(--cyan);
+      margin-bottom: 12px
+    }
+
+    .skill strong {
+      display: block
+    }
+
+    .skill small {
+      color: var(--muted)
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px
+    }
+
+    .project {
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+      transition: .25s
+    }
+
+    .project:hover {
+      transform: translateY(-5px);
+      border-color: rgba(108, 140, 255, .55)
+    }
+
+    .project.featured {
+      grid-column: 1/-1;
+      background: linear-gradient(120deg, rgba(73, 96, 190, .18), rgba(20, 24, 35, .75) 60%), var(--panel)
+    }
+
+    .project-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 25px
+    }
+
+    .project-index {
+      font-size: .75rem;
+      color: var(--cyan);
+      letter-spacing: .13em;
+      font-weight: 800
+    }
+
+    .project-type {
+      font-size: .72rem;
+      color: #b6bfd0;
+      border: 1px solid var(--line);
+      padding: 6px 10px;
+      border-radius: 99px
+    }
+
+    .project h3 {
+      font-size: 1.45rem;
+      letter-spacing: -.035em;
+      margin: 0 0 10px
+    }
+
+    .project p {
+      color: var(--muted);
+      margin: 0;
+      max-width: 760px
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px
+    }
+
+    .tags span {
+      font-size: .72rem;
+      color: #cbd3e2;
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid var(--line);
+      padding: 6px 10px;
+      border-radius: 99px
+    }
+
+    .experience-list {
+      display: grid;
+      gap: 14px
+    }
+
+    .experience {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 25px;
+      padding: 27px 30px
+    }
+
+    .experience time {
+      color: var(--cyan);
+      font-size: .8rem;
+      font-weight: 750
+    }
+
+    .experience h3 {
+      margin: 0;
+      font-size: 1.15rem
+    }
+
+    .experience .org {
+      color: #d2d8e3;
+      font-size: .9rem;
+      margin-top: 3px
+    }
+
+    .experience p {
+      color: var(--muted);
+      margin: 12px 0 0;
+      font-size: .92rem
+    }
+
+    .education {
+      padding: 30px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center
+    }
+
+    .education h3 {
+      margin: 0 0 5px
+    }
+
+    .education p {
+      margin: 0;
+      color: var(--muted)
+    }
+
+    .education .year {
+      color: var(--cyan);
+      font-size: .82rem;
+      white-space: nowrap
+    }
+
+    .contact-panel {
+      padding: clamp(30px, 6vw, 65px);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 35px;
+      background: linear-gradient(120deg, rgba(85, 111, 255, .17), rgba(18, 22, 32, .8) 60%), var(--panel)
+    }
+
+    .contact-panel h2 {
+      max-width: 650px
+    }
+
+    .contact-panel p {
+      color: var(--muted);
+      max-width: 570px
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 11px;
+      margin-top: 24px
+    }
+
+    .contact-links a {
+      border: 1px solid var(--line);
+      padding: 10px 14px;
+      border-radius: 12px;
+      color: #dce2ec;
+      font-size: .86rem;
+      transition: .2s
+    }
+
+    .contact-links a:hover {
+      border-color: var(--cyan);
+      color: var(--cyan)
+    }
+
+    footer {
+      padding: 28px 0;
+      color: #7e8798;
+      font-size: .8rem
+    }
+
+    footer .container {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .7s ease, transform .7s ease
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    @media(max-width:850px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding-top: 75px;
+        text-align: center
       }
-      
-      to {
-        opacity: 1;
-        transform: translateY(0);
+
+      .hero-copy {
+        margin: auto
+      }
+
+      .hero-actions,
+      .availability {
+        justify-content: center
+      }
+
+      .visual {
+        min-height: 390px
+      }
+
+      .section-head {
+        display: block
+      }
+
+      .section-intro {
+        margin-top: 15px
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr
+      }
+
+      .skill-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .contact-panel {
+        grid-template-columns: 1fr
       }
     }
 
-    @keyframes float {
-      0%, 100% {
-        transform: translateY(0);
+    @media(max-width:620px) {
+      .container {
+        width: min(100% - 30px, var(--max))
       }
 
-      50% {
-        transform: translateY(-50px);
+      nav {
+        height: 70px
+      }
+
+      .menu-toggle {
+        display: block
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        padding: 20px 22px 24px;
+        background: #0d1017;
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px
+      }
+
+      .nav-links.open {
+        display: flex
+      }
+
+      .nav-cta {
+        display: none
+      }
+
+      h1 {
+        font-size: clamp(3rem, 15vw, 4.6rem)
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 70px 0 65px
+      }
+
+      .visual {
+        min-height: 340px
+      }
+
+      .orbit {
+        width: 300px
+      }
+
+      .profile-frame {
+        width: 225px
+      }
+
+      .float-one {
+        right: -2px;
+        top: 13%
+      }
+
+      .float-two {
+        left: -2px;
+        bottom: 10%
+      }
+
+      section {
+        padding: 75px 0
+      }
+
+      .quick-facts {
+        grid-template-columns: 1fr
+      }
+
+      .skill-grid,
+      .project-grid {
+        grid-template-columns: 1fr
+      }
+
+      .project.featured {
+        grid-column: auto
+      }
+
+      .experience {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 23px
+      }
+
+      .education {
+        align-items: flex-start;
+        flex-direction: column
+      }
+
+      footer .container {
+        flex-direction: column
       }
     }
 
-    .animate-fade-up {
-      animation: fade-up 0.8s ease-out both;
-    }
+    @media(prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto
+      }
 
-    .animate-float {
-      animation: float 4s ease-in-out infinite;
-    }
-
-    .delay-1 {
-      animation-delay: 0.15s;
-    }
-
-    .delay-2 {
-      animation-delay: 0.3s;
-    }
-
-    .delay-3 {
-      animation-delay: 0.45s;
-    }
-
-    .project-card,
-    .skill-badge,
-    .hero-button {
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .project-card:hover {
-      transform: translateY(-6px);
-    }
-
-    .skill-badge:hover,
-    .hero-button:hover {
-      transform: translateY(-3px);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
       *,
       *::before,
       *::after {
-        animation-duration: 0.01ms ;
-        animation-iteration-count: 1 ;
-        transition-duration: 0.01ms ;
-        scroll-behavior: auto ;
+        animation: none !important;
+        transition: none !important
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none
       }
     }
   </style>
 </head>
 
-<body class="overflow-x-hidden bg-gray-100 text-gray-700">
-
-  <header class="border-b border-gray-200 bg-white">
-    <nav class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 px-6 py-5">
-      <a href="#" class="text-2xl font-black  text-gray-900">
-        Fegor<span class="text-blue-600">.</span>
-      </a>
-      <ul class="flex flex-wrap justify-center gap-6 text-sm font-medium text-gray-600">
-        <li><a href="#about" class="hover:text-blue-600">About</a></li>
-        <li><a href="#skills" class="hover:text-blue-600">Skills</a></li>
-        <li><a href="#projects" class="hover:text-blue-600">Projects</a></li>
-        <li><a href="#contact" class="rounded-full bg-gray-900 px-4 py-2 text-white hover:bg-blue-600">Let's talk</a></li>
-      </ul>
+<body>
+  <header class="topbar">
+    <nav class="container" aria-label="Main navigation">
+      <a class="brand" href="#home">Fegor<span>.</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a><a href="#skills">Expertise</a><a href="#projects">Projects</a><a
+          href="#experience">Experience</a><a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="nav-cta" href="#contact">Let's connect ↗</a>
     </nav>
   </header>
 
   <main>
-
-    <section class="animate-fade-up mx-3 grid max-w-6xl gap-10 rounded-3xl bg-gray-900 px-5 py-12 shadow-2xl sm:mx-6 sm:px-8 md:mx-auto md:grid-cols-2 md:items-center md:gap-12 md:px-12 md:py-20">
+    <section class="hero container" id="home">
       <div>
-        <p class="animate-fade-up mb-5 text-sm font-bold uppercase tracking-widest text-blue-400">Frontend developer in training</p>
-
-        <h1 class="animate-fade-up delay-1 max-w-xl text-4xl font-black leading-tight text-white sm:text-6xl">
-          I make the web feel <span class="text-blue-400">alive.</span>
-        </h1>
-
-        <p class="animate-fade-up delay-2 mt-6 max-w-xl text-lg leading-8 text-gray-300">
-          Hi, I'm Fegor, a Computer Science student building clean, functional interfaces with
-          HTML, CSS and JavaScript while sharpening my skills through industrial training.
-        </p>
-
-        <div class="animate-fade-up delay-3 mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <a href="#projects" class="hero-button rounded-full bg-blue-600 px-6 py-3 text-center font-semibold text-white shadow-lg shadow-black hover:bg-blue-500">
-            View my projects
-          </a>
-
-          <a href="#contact" class="hero-button rounded-full border border-gray-500 px-6 py-3 text-center font-semibold text-white hover:border-blue-400 hover:text-blue-300">
-            Get in touch
-          </a>
+        <span class="eyebrow">Developer · Computer Science · Digital creator</span>
+        <h1>Ideas into<br><span class="gradient">digital experiences.</span></h1>
+        <p class="hero-copy">I'm Akwido Oghenefegor Precious — a Computer Science student and developer interested in
+          building useful software, thoughtful interfaces and technology that solves real problems.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#projects">Explore my work <span>↗</span></a>
+          <a class="button secondary" href="#contact">Get in touch</a>
         </div>
+        <div class="availability"><span class="dot"></span> Open to learning, collaboration and opportunities</div>
       </div>
-
-      <div class="animate-float relative mx-auto w-full max-w-md overflow-hidden rounded-[30px]">
-      <img src="asset/5f35d1f6-aa10-4dfb-bdf3-f1530f29efc1.png" alt="Fegor, frontend web developer" class="block h-auto w-full">
+      <div class="visual" aria-label="Profile image area">
+        <div class="orbit"></div>
+        <div class="profile-frame">
+          <div class="profile-fallback">F.</div>
+          <img src="asset/5f35d1f6-aa10-4dfb-bdf3-f1530f29efc1.png" alt="Portrait of Fegor"
+            onerror="this.style.display='none'">
+        </div>
+        <div class="float-card float-one"><strong>Build · Learn · Improve</strong><small>A mindset for every
+            project</small></div>
+        <div class="float-card float-two"><strong>Computer Science</strong><small>Veritas University, Abuja</small>
+        </div>
       </div>
     </section>
 
+    <section id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="kicker">01 / About</div>
+            <h2>Curiosity, code<br>and continuous growth.</h2>
+          </div>
+          <p class="section-intro">I enjoy the space where technology, problem-solving and creative design meet.</p>
+        </div>
+        <div class="about-grid reveal">
+          <div class="glass about-copy">
+            <p>I am a Computer Science student at Veritas University, Abuja, with a growing focus on software
+              development, web technologies and digital product experiences. I enjoy turning ideas into practical
+              projects and learning by building.</p>
+            <p>My development experience includes frontend foundations with HTML, CSS and JavaScript, alongside
+              continued learning in backend development with Node.js and Express. I am also interested in quality
+              assurance, testing and understanding how systems perform in real environments.</p>
+            <p>Beyond development, I explore UI/UX and visual design using tools such as Figma and Canva. My goal is to
+              become a well-rounded software developer who can combine technical thinking, creativity and a strong user
+              perspective.</p>
+          </div>
+          <aside class="glass focus-card">
+            <h3>What I’m focused on</h3>
+            <ul class="focus-list">
+              <li><span class="check">✳</span> Building practical software projects</li>
+              <li><span class="check">✳</span> Frontend and backend development</li>
+              <li><span class="check">✳</span> Quality assurance and system testing</li>
+              <li><span class="check">✳</span> UI/UX and digital product design</li>
+            </ul>
+          </aside>
+        </div>
+        <div class="quick-facts reveal">
+          <div class="fact"><span>Current position</span><strong>Computer Science Student</strong></div>
+          <div class="fact"><span>University</span><strong>Veritas University, Abuja</strong></div>
+          <div class="fact"><span>Based in</span><strong>Nigeria</strong></div>
+        </div>
+      </div>
+    </section>
 
-  <section id="about" class="animate-fade-up border-t border-gray-200 bg-white">
-      <div class="max-w-6xl mx-auto px-6 py-20">
-        <p class="text-sm font-bold uppercase  text-blue-600">A little about me</p>
+    <section id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="kicker">02 / Expertise</div>
+            <h2>Tools I use.<br>Skills I’m growing.</h2>
+          </div>
+          <p class="section-intro">A developing toolkit across web development, software testing and visual design.</p>
+        </div>
+        <div class="skill-grid reveal">
+          <div class="skill">
+            <div class="symbol">⌘</div><strong>HTML & CSS</strong><small>Structure, styling and responsive
+              layouts</small>
+          </div>
+          <div class="skill">
+            <div class="symbol">JS</div><strong>JavaScript</strong><small>Interactivity and DOM manipulation</small>
+          </div>
+          <div class="skill">
+            <div class="symbol">⬡</div><strong>Node.js & Express</strong><small>Backend development foundations</small>
+          </div>
+          <div class="skill">
+            <div class="symbol">Py</div><strong>Python</strong><small>Programming and practical exercises</small>
+          </div>
+          <div class="skill">
+            <div class="symbol">◈</div><strong>Quality Assurance</strong><small>Testing, issue identification and
+              reporting</small>
+          </div>
+          <div class="skill">
+            <div class="symbol">▧</div><strong>UI/UX Design</strong><small>Interface thinking and user
+              experience</small>
+          </div>
+          <div class="skill">
+            <div class="symbol">F</div><strong>Figma</strong><small>Digital interface design</small>
+          </div>
+          <div class="skill">
+            <div class="symbol">✳</div><strong>Canva</strong><small>Visual and image design</small>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <h2 class="mt-2 text-2xl font-black text-gray-900 sm:text-3xl">Curious by nature. <span class="text-blue-600">Always building.</span></h2>
-
-        <div class="mt-8 grid gap-10 lg:grid-cols-[1.4fr_0.6fr] lg:items-start">
-            <div class="space-y-5 text-base leading-8 text-gray-600">
-              <p>
-                I am a passionate and ambitious Computer Science student with a strong interest in technology, web development, and digital design. I enjoy turning what I learn into practical projects that solve problems and create meaningful digital experiences.
-              </p>
-              <p>
-                My journey into technology started with curiosity about how websites and applications are created. I am building my foundation in <span class="font-semibold text-gray-900">HTML, CSS, JavaScript, and Python</span>, while exploring modern tools that help developers create better digital products.
-              </p>
-              <p>
-                I particularly enjoy <span class="font-semibold text-gray-900">front-end development</span> because it combines creativity with logical thinking. I like taking an idea, designing its structure, writing the code, and seeing it become a functional website.
-              </p>
-              <p>
-                Beyond coding, I am interested in <span class="font-semibold text-gray-900">UI/UX and digital product design</span>. I enjoy experimenting with layouts, typography, colors, animations, and interactive elements using tools such as Figma and Canva.
-              </p>
-              <p>
-                My long-term goal is to become a well-rounded software and web developer who can combine technical knowledge, creativity, problem-solving, and good design to create useful digital experiences.
-              </p>
+    <section id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="kicker">03 / Selected work</div>
+            <h2>Projects and<br>experiments.</h2>
+          </div>
+          <p class="section-intro">A selection of development work and practical builds. Project links can be added as
+            the work is published.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project featured glass reveal">
+            <div class="project-top"><span class="project-index">FEATURED PROJECT / 01</span><span
+                class="project-type">Web application</span></div>
+            <h3>PRELUX — Brokerage Platform</h3>
+            <p>A multi-page financial brokerage website developed into an 11-page experience with a Node.js and Express
+              backend, user accounts, JWT authentication and a demo trading system operating with a virtual $100,000
+              balance. The project began as a single HTML page with an animated candlestick chart and grew into a fuller
+              application.</p>
+            <div class="tags">
+              <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Node.js</span><span>Express</span><span>JWT</span>
             </div>
-
-            <aside class="rounded-2xl bg-gray-900 p-6 text-white shadow-lg">
-                <p class="text-sm font-bold uppercase tracking-widest text-blue-400">My focus</p>
-                <ul class="mt-5 space-y-6 text-sm text-gray-300">
-                  <li class="border-b border-gray-700 pb-4">Learning consistently</li>
-                  <li class="border-b border-gray-700 pb-4">Building useful projects</li>
-                  <li class="border-b border-gray-700 pb-4">Improving my design skills</li>
-                  <li>Growing into a full-stack developer</li>
-                </ul>
-            </aside>
-        </div>
-
-        <dl class="mt-10 grid max-w-4xl grid-cols-2 gap-6 sm:grid-cols-4">
-          <div class="border-l-4 border-blue-500 pl-4">
-            <p class="text-sm text-gray-500">Role</p>
-            <p class="mt-1 font-medium text-gray-900">Frontend Developer (Trainee)</p>
-          </div>
-
-          <div class="border-l-4 border-gray-400 pl-4">
-            <p class="text-sm text-gray-500">Education</p>
-            <p class="mt-1 font-medium text-gray-900">B.Sc. Computer Science</p>
-          </div>
-
-          <div class="border-l-4 border-gray-400 pl-4">
-            <p class="text-sm text-gray-500">School</p>
-            <p class="mt-1 font-medium text-gray-900">Veritas University</p>
-          </div>
-
-          <div class="border-l-4 border-blue-500 pl-4">
-            <dt class="text-sm text-gray-500">Currently</dt>
-            <dd class="mt-1 font-medium text-gray-900">SIWES Training</dd>
-            <dd class="mt-1 font-medium text-gray-900">at Kodenest Limited</dd>
-          
-          </div>
-
-        </dl>
-      </div>
-    </section>
-
-    <section id="skills" class="animate-fade-up border-t border-gray-200">
-      <div class="max-w-6xl mx-auto px-6 py-20">
-          <p class="text-sm font-bold uppercase tracking-widest text-blue-600">My toolkit</p>
-            <h2 class="mt-2 text-2xl font-black text-gray-900 sm:text-3xl">Things I like to work with.</h2>
-            
-              <ul class="mt-6 flex flex-wrap gap-3">
-                <li class="skill-badge rounded-full bg-blue-600 px-5 py-3 font-semibold text-white">HTML</li>
-                <li class="skill-badge rounded-full bg-gray-200 px-5 py-3 font-semibold text-gray-900">CSS</li>
-                <li class="skill-badge rounded-full bg-gray-900 px-5 py-3 font-semibold text-white">Tailwind CSS</li>
-                <li class="skill-badge rounded-full bg-blue-100 px-5 py-3 font-semibold text-blue-900">JavaScript</li>
-                <li class="skill-badge rounded-full bg-gray-300 px-5 py-3 font-semibold text-gray-900">Node.js & Express</li>
-              
-              </ul>
-      </div>
-    </section>
-
-  
-    <section id="projects" class="animate-fade-up border-t border-gray-200 bg-white">
-      <div class="max-w-6xl mx-auto px-6 py-20">
-        <p class="text-sm font-bold uppercase tracking-widest text-blue-600">Selected work</p>
-        <h2 class="mt-2 text-2xl font-black text-gray-900 sm:text-3xl">A few things I've made.</h2>
-
-
-        <article class="project-card mt-8 overflow-hidden rounded-3xl border border-blue-200 bg-blue-50 p-6 shadow-sm sm:p-8">
-          <p class="text-sm font-medium text-blue-600">Featured project</p>
-          <h3 class="mt-2 text-2xl font-black text-gray-900 sm:text-3xl">PRELUX</h3>
-          <p class="mt-3 max-w-2xl text-gray-600">
-            A multi-page financial brokerage website with a full Node/Express
-            backend. Started as a single HTML file with an animated
-            candlestick chart and grew into an 11-page site with real user
-            accounts, JWT authentication, and a demo trading system running
-            against a virtual $100,000 balance.
-          </p>
-          <ul class="mt-4 flex flex-wrap gap-2 text-xs">
-            <li class="rounded-full bg-white px-3 py-1 text-gray-700">HTML/CSS/JS</li>
-            <li class="rounded-full bg-white px-3 py-1 text-gray-700">Node.js & Express</li>
-       
-          </ul>
-          <a href="#" class="mt-4 inline-block text-sm font-medium text-blue-600 hover:text-blue-800">
-            View project
-          </a>
-        </article>
-
-      
-        <div class="mt-6 grid sm:grid-cols-2 gap-6">
-          <article class="project-card rounded-2xl border border-gray-200 bg-gray-50 p-6 hover:shadow-lg">
-            <h3 class="text-lg font-bold text-gray-900">Live Object Detection App</h3>
-            <p class="mt-2 text-sm text-gray-600">
-              An in-browser tool using TensorFlow.js and the COCO-SSD model
-              to detect objects through the webcam in real time.
-            </p>
-            <ul class="mt-3 flex flex-wrap gap-2 text-xs">
-              <li class="rounded-full bg-gray-200 px-3 py-1 text-gray-700">JavaScript</li>
-              <li class="rounded-full bg-gray-200 px-3 py-1 text-gray-700">TensorFlow.js</li>
-            </ul>
-            <a href="#" class="mt-3 inline-block text-sm font-medium text-blue-600 hover:text-blue-800">View project</a>
           </article>
-
-          <article class="project-card rounded-2xl border border-gray-200 bg-gray-50 p-6 hover:shadow-lg">
-            <h3 class="text-lg font-bold text-gray-900">NovaTech Website</h3>
-                <p class="mt-2 text-sm text-gray-600">
-                  A landing page built around a large hero section, bold
-                  typography, a bouncing animated element, and a fixed rotating
-                  badge.
-                </p>
-            <ul class="mt-3 flex flex-wrap gap-2 text-xs">
-              <li class="rounded-full bg-gray-200 px-3 py-1 text-gray-700">HTML</li>
-              <li class="rounded-full bg-gray-200 px-3 py-1 text-gray-700">CSS</li>
-            </ul>
-            <a href="#" class="mt-3 inline-block text-sm font-medium text-blue-600 hover:text-blue-800">View project</a>
+          <article class="project glass reveal">
+            <div class="project-top"><span class="project-index">PROJECT / 02</span><span class="project-type">Computer
+                vision</span></div>
+            <h3>Live Object Detection App</h3>
+            <p>An in-browser webcam tool using TensorFlow.js and the COCO-SSD model to detect objects in real time.</p>
+            <div class="tags"><span>JavaScript</span><span>TensorFlow.js</span><span>COCO-SSD</span></div>
           </article>
-
-          <article class="project-card rounded-2xl border border-gray-200 bg-gray-50 p-6 hover:shadow-lg">
-            <h3 class="text-lg font-bold text-gray-900">Developer Profile Dashboard</h3>
-            <p class="mt-2 text-sm text-gray-600">
-              A DOM manipulation project covering ten structured tasks, from
-              dynamic content updates to small visual effects.
-            </p>
-            <ul class="mt-3 flex flex-wrap gap-2 text-xs">
-              <li class="rounded-full bg-gray-200 px-3 py-1 text-gray-700">JavaScript</li>
-              <li class="rounded-full bg-gray-200 px-3 py-1 text-gray-700">DOM</li>
-            </ul>
-            <a href="#" class="mt-3 inline-block text-sm font-medium text-blue-600 hover:text-blue-800">View project</a>
+          <article class="project glass reveal">
+            <div class="project-top"><span class="project-index">PROJECT / 03</span><span class="project-type">Web
+                design</span></div>
+            <h3>NovaTech Website</h3>
+            <p>A landing page concept built around a bold hero section, expressive typography, animated elements and a
+              rotating badge.</p>
+            <div class="tags"><span>HTML</span><span>CSS</span><span>Animation</span></div>
           </article>
-
-          <article class="project-card rounded-2xl border border-gray-200 bg-gray-50 p-6 hover:shadow-lg">
-            <h3 class="text-lg font-bold text-gray-900">JavaScript Calculator</h3>
-            <p class="mt-2 text-sm text-gray-600">
-              A working calculator built from the ground up, later extended
-              with full keyboard support.
-            </p>
-            <ul class="mt-3 flex flex-wrap gap-2 text-xs">
-              <li class="rounded-full bg-gray-200 px-3 py-1 text-gray-700">JavaScript</li>
-            </ul>
-            <a href="#" class="mt-3 inline-block text-sm font-medium text-blue-600 hover:text-blue-800">View project</a>
+          <article class="project glass reveal">
+            <div class="project-top"><span class="project-index">PROJECT / 04</span><span
+                class="project-type">JavaScript</span></div>
+            <h3>Developer Profile Dashboard</h3>
+            <p>A DOM manipulation project covering structured tasks, from dynamic content updates to small interface
+              effects.</p>
+            <div class="tags"><span>JavaScript</span><span>DOM</span></div>
           </article>
-
-          <article class="project-card sm:col-span-2 rounded-2xl border border-gray-200 bg-gray-50 p-6 hover:shadow-lg">
-            <h3 class="text-lg font-bold text-gray-900">Netflix Plan Selection Page</h3>
-            <p class="mt-2 text-sm text-gray-600">
-              A single-file recreation of Netflix's plan selection screen,
-              focused on layout and pricing card design.
-            </p>
-            <ul class="mt-3 flex flex-wrap gap-2 text-xs">
-              <li class="rounded-full bg-gray-200 px-3 py-1 text-gray-700">HTML</li>
-              <li class="rounded-full bg-gray-200 px-3 py-1 text-gray-700">CSS</li>
-            </ul>
-            <a href="#" class="mt-3 inline-block text-sm font-medium text-blue-600 hover:text-blue-800">View project</a>
+          <article class="project glass reveal">
+            <div class="project-top"><span class="project-index">PROJECT / 05</span><span
+                class="project-type">Utility</span></div>
+            <h3>JavaScript Calculator</h3>
+            <p>A calculator built from the ground up and extended with keyboard support for a more practical interaction
+              experience.</p>
+            <div class="tags"><span>JavaScript</span><span>Keyboard events</span></div>
+          </article>
+          <article class="project glass reveal">
+            <div class="project-top"><span class="project-index">PROJECT / 06</span><span class="project-type">Interface
+                recreation</span></div>
+            <h3>Netflix Plan Selection Page</h3>
+            <p>A single-page recreation of a streaming plan selection screen, focused on layout, pricing cards and
+              visual hierarchy.</p>
+            <div class="tags"><span>HTML</span><span>CSS</span><span>Responsive design</span></div>
           </article>
         </div>
       </div>
     </section>
 
- 
-    <section id="contact" class="border-t border-gray-200 bg-white">
-      <div class="max-w-5xl mx-auto px-6 py-16">
-        <h2 class="text-2xl font-bold text-gray-900">Contact</h2>
-        <p class="mt-4 max-w-xl text-gray-600">
-          Have a project in mind or just want to connect? My inbox is open.
-        </p>
-
-
-        <div class="mt-6 flex flex-wrap gap-4">
-          <a href="#" class="flex items-center gap-2 rounded-md border border-gray-300 px-5 py-3 text-gray-700 hover:border-blue-600">Email</a>
-
-          <a href="#" class="flex items-center gap-2 rounded-md border border-gray-300 px-5 py-3 text-gray-700 hover:border-blue-600">GitHub </a>
-
-          <a href="#" class="flex items-center gap-2 rounded-md border border-gray-300 px-5 py-3 text-gray-700 hover:border-blue-600">LinkedIn</a>
+    <section id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="kicker">04 / Experience</div>
+            <h2>Learning by<br>doing the work.</h2>
+          </div>
+          <p class="section-intro">Internships, research support and community involvement that continue to shape my
+            technical journey.</p>
         </div>
-        
+        <div class="experience-list">
+          <article class="experience glass reveal"><time>DEC 2026 — PRESENT</time>
+            <div>
+              <h3>Backend Development Intern</h3>
+              <div class="org">Elevvo Pathways · Abuja, Nigeria</div>
+              <p>Selected for the Backend Development Internship Program, focused on practical backend skills, assigned
+                technical tasks, project-based learning and real-world development workflows.</p>
+            </div>
+          </article>
+          <article class="experience glass reveal"><time>NOV 2026 — PRESENT</time>
+            <div>
+              <h3>Quality Assurance Specialist & Pilot Test Programmer</h3>
+              <div class="org">Veritas University · Department of Computer Science</div>
+              <p>Supporting a departmental cloud-computing research project involving hybrid laptops and centrally
+                managed GPU resources. Responsibilities include pilot testing, checking system functionality and
+                performance, documenting issues, and reporting observations to the research team.</p>
+            </div>
+          </article>
+          <article class="experience glass reveal"><time>JUL 2026 — SEP 2026</time>
+            <div>
+              <h3>Frontend Development Intern / Industrial Trainee</h3>
+              <div class="org">KodeNest Limited</div>
+              <p>Completed industrial training focused on frontend development and programming, building foundational
+                skills with HTML, CSS and JavaScript through guided learning, exercises and practical projects.</p>
+            </div>
+          </article>
+          <article class="experience glass reveal"><time>OCT 2022 — PRESENT</time>
+            <div>
+              <h3>Mathematics Ambassador</h3>
+              <div class="org">African Mathematics Project</div>
+              <p>Recognised for involvement and interest in mathematics education and STEM development, supporting an
+                initiative that encourages mathematical excellence and student engagement.</p>
+            </div>
+          </article>
+          <article class="experience glass reveal"><time>JAN 2026 — SEP 2026</time>
+            <div>
+              <h3>Ambassador</h3>
+              <div class="org">Cowrywise</div>
+              <p>Served as a Cowrywise Ambassador.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="kicker">05 / Education</div>
+            <h2>Building the foundation.</h2>
+          </div>
+        </div>
+        <div class="education glass reveal">
+          <div>
+            <h3>Veritas University, Abuja</h3>
+            <p>B.Sc. Computer Science</p>
+          </div>
+          <div class="year">2025 — 2030</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-panel glass reveal">
+          <div>
+            <div class="kicker">06 / Contact</div>
+            <h2>Have an idea?<br>Let’s make it happen.</h2>
+            <p>I'm open to meaningful conversations, learning opportunities, collaborations and projects. Reach out
+              through any of the channels below.</p>
+            <div class="contact-links">
+              <a href="mailto:akwidof@gmail.com">Email ↗</a>
+              <a href="tel:+2349030396360">Call ↗</a>
+              <a href="https://www.linkedin.com/in/akwido-oghenefegor-precious-a5526a2a3" target="_blank"
+                rel="noopener noreferrer">LinkedIn ↗</a>
+            </div>
+          </div>
+          <a class="button primary" href="mailto:akwidof@gmail.com">Start a conversation ↗</a>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-gray-200 bg-white">
-    <p class="max-w-5xl mx-auto px-6 py-8 text-sm text-gray-500">
-      &copy; 2026 Fegor. Built with HTML &amp; Tailwind CSS.
-    </p>
+  <footer>
+    <div class="container"><span>© <span id="year">2026</span> Akwido Oghenefegor Precious. Built with care.</span><a
+        href="#home">Back to top ↑</a></div>
   </footer>
 
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    menuButton.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+      menuButton.textContent = isOpen ? 'Close' : 'Menu';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.textContent = 'Menu';
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+    const sections = [...document.querySelectorAll('main section[id]')];
+    const navAnchors = [...document.querySelectorAll('.nav-links a')];
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+        }
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    sections.forEach(section => sectionObserver.observe(section));
+  </script>
 </body>
+
 </html>
